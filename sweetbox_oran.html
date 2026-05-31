@@ -1,1465 +1,1683 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sweet Box Oran – Coffrets Chocolat Premium</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --red: #C8102E;
-    --red-dark: #8B0000;
-    --red-deep: #5c0000;
-    --gold: #D4AF37;
-    --gold-light: #F2D675;
-    --black: #0a0a0a;
-    --off-black: #111111;
-    --white: #FAFAFA;
-    --grey: #1a1a1a;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--black);
-    color: var(--white);
-    font-family: 'Cormorant Garamond', serif;
-    overflow-x: hidden;
-    cursor: default;
-  }
-
-  /* ─── NOISE OVERLAY ─── */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 9999;
-    opacity: 0.4;
-  }
-
-  /* ─── NAV ─── */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.2rem 4rem;
-    background: rgba(10,10,10,0.85);
-    backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgba(212,175,55,0.15);
-  }
-
-  .nav-logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.4rem;
-    color: var(--gold);
-    letter-spacing: 0.08em;
-    text-decoration: none;
-  }
-  .nav-logo span { color: var(--red); }
-
-  .nav-links {
-    display: flex;
-    gap: 2.5rem;
-    list-style: none;
-  }
-  .nav-links a {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--white);
-    text-decoration: none;
-    opacity: 0.8;
-    transition: opacity 0.2s, color 0.2s;
-  }
-  .nav-links a:hover { opacity: 1; color: var(--gold); }
-
-  .nav-cta {
-    background: var(--red);
-    color: var(--white) !important;
-    padding: 0.55rem 1.4rem;
-    border-radius: 2px;
-    opacity: 1 !important;
-    transition: background 0.2s !important;
-  }
-  .nav-cta:hover { background: var(--red-dark) !important; }
-
-  /* ─── HERO ─── */
-  #hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    position: relative;
-    overflow: hidden;
-    padding: 8rem 4rem 4rem;
-  }
-
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 70% 70% at 70% 50%, rgba(200,16,46,0.18) 0%, transparent 70%),
-      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(212,175,55,0.08) 0%, transparent 60%),
-      var(--black);
-  }
-
-  .hero-grid-lines {
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(212,175,55,0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(212,175,55,0.04) 1px, transparent 1px);
-    background-size: 60px 60px;
-  }
-
-  .hero-content {
-    position: relative;
-    z-index: 2;
-    max-width: 620px;
-  }
-
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.7rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 1.5rem;
-    padding: 0.4rem 1rem;
-    border: 1px solid rgba(212,175,55,0.3);
-  }
-
-  .hero-title {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(3.5rem, 7vw, 6rem);
-    font-weight: 900;
-    line-height: 1;
-    margin-bottom: 1.5rem;
-  }
-  .hero-title .line1 { color: var(--white); display: block; }
-  .hero-title .line2 { color: var(--red); display: block; font-style: italic; }
-  .hero-title .line3 { color: var(--gold); display: block; font-size: 0.5em; letter-spacing: 0.1em; font-style: normal; }
-
-  .hero-desc {
-    font-size: 1.2rem;
-    font-weight: 300;
-    line-height: 1.8;
-    color: rgba(255,255,255,0.65);
-    margin-bottom: 2.5rem;
-    max-width: 480px;
-  }
-
-  .hero-actions {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    background: var(--red);
-    color: var(--white);
-    padding: 1rem 2.2rem;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    text-decoration: none;
-    border: none;
-    cursor: pointer;
-    transition: background 0.25s, transform 0.2s;
-    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
-  }
-  .btn-primary:hover { background: var(--red-dark); transform: translateY(-2px); }
-
-  .btn-outline {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    background: transparent;
-    color: var(--gold);
-    padding: 1rem 2.2rem;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    text-decoration: none;
-    border: 1px solid var(--gold);
-    cursor: pointer;
-    transition: background 0.25s, color 0.25s;
-  }
-  .btn-outline:hover { background: var(--gold); color: var(--black); }
-
-  .hero-visual {
-    position: absolute;
-    right: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 50%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    pointer-events: none;
-  }
-
-  .hero-logo-img {
-    width: min(480px, 90%);
-    filter: drop-shadow(0 0 80px rgba(200,16,46,0.4)) drop-shadow(0 0 30px rgba(212,175,55,0.2));
-    animation: float 6s ease-in-out infinite;
-  }
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-18px); }
-  }
-
-  /* ─── SECTION TITLE ─── */
-  .section-label {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.68rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--red);
-    margin-bottom: 0.8rem;
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-  }
-  .section-label::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(to right, var(--red), transparent);
-    max-width: 80px;
-  }
-
-  .section-title {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2rem, 4vw, 3.2rem);
-    font-weight: 700;
-    color: var(--white);
-    line-height: 1.15;
-  }
-  .section-title em { color: var(--gold); font-style: italic; }
-
-  /* ─── BOXES SECTION ─── */
-  #boxes {
-    padding: 8rem 4rem;
-    position: relative;
-  }
-
-  .boxes-header {
-    text-align: center;
-    margin-bottom: 4rem;
-  }
-  .boxes-header .section-label { justify-content: center; }
-  .boxes-header .section-label::after { display: none; }
-
-  .boxes-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 2rem;
-  }
-
-  .box-card {
-    background: var(--grey);
-    border: 1px solid rgba(255,255,255,0.06);
-    overflow: hidden;
-    position: relative;
-    transition: transform 0.3s, box-shadow 0.3s;
-    cursor: pointer;
-  }
-  .box-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 20px 60px rgba(200,16,46,0.2), 0 0 0 1px rgba(212,175,55,0.15);
-  }
-  .box-card:hover .card-cta { opacity: 1; transform: translateY(0); }
-
-  .card-badge {
-    position: absolute;
-    top: 1rem; right: 1rem;
-    background: var(--red);
-    color: var(--white);
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.6rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 0.3rem 0.7rem;
-    z-index: 2;
-  }
-
-  .card-visual {
-    height: 200px;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    position: relative;
-    overflow: hidden;
-  }
-  .card-visual::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, transparent 50%, var(--grey) 100%);
-  }
-
-  .card-body {
-    padding: 1.5rem;
-  }
-
-  .card-name {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.4rem;
-    font-weight: 700;
-    color: var(--white);
-    margin-bottom: 0.4rem;
-  }
-
-  .card-brand {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.65rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 0.8rem;
-  }
-
-  .card-desc {
-    font-size: 0.95rem;
-    font-weight: 300;
-    color: rgba(255,255,255,0.55);
-    line-height: 1.7;
-    margin-bottom: 1.2rem;
-  }
-
-  .card-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: 1rem;
-    border-top: 1px solid rgba(255,255,255,0.07);
-  }
-
-  .btn-details {
-    background: var(--gold);
-    color: var(--black);
-    border: none;
-    padding: 0.7rem 1.2rem;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: background 0.2s, transform 0.2s;
-  }
-  .btn-details:hover {
-    background: var(--gold-light);
-    transform: scale(1.05);
-  }
-
-  .card-cta {
-    background: var(--red);
-    color: var(--white);
-    border: none;
-    padding: 0.7rem 1.2rem;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: background 0.2s, opacity 0.3s, transform 0.3s;
-    opacity: 0.9;
-    transform: translateY(3px);
-    text-decoration: none;
-    display: inline-block;
-  }
-  .card-cta:hover { background: var(--red-dark); }
-
-  /* ─── CUSTOM SECTION ─── */
-  #custom {
-    padding: 8rem 4rem;
-    background: linear-gradient(135deg, var(--red-deep) 0%, var(--off-black) 60%);
-    position: relative;
-    overflow: hidden;
-  }
-  #custom::before {
-    content: '✦';
-    position: absolute;
-    font-size: 30rem;
-    color: rgba(255,255,255,0.02);
-    top: -5rem;
-    right: -5rem;
-    line-height: 1;
-    pointer-events: none;
-  }
-
-  .custom-inner {
-    max-width: 700px;
-  }
-
-  .custom-steps {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-    margin-top: 3rem;
-  }
-
-  .step {
-    padding: 1.8rem;
-    border: 1px solid rgba(212,175,55,0.2);
-    background: rgba(0,0,0,0.3);
-    position: relative;
-  }
-
-  .step-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 3rem;
-    font-weight: 900;
-    color: rgba(212,175,55,0.15);
-    line-height: 1;
-    margin-bottom: 0.8rem;
-  }
-
-  .step-title {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--white);
-    margin-bottom: 0.5rem;
-  }
-
-  .step-text {
-    font-size: 0.9rem;
-    color: rgba(255,255,255,0.5);
-    line-height: 1.7;
-  }
-
-  /* ─── WHY US ─── */
-  #why {
-    padding: 8rem 4rem;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6rem;
-    align-items: center;
-  }
-
-  .why-list {
-    list-style: none;
-    margin-top: 2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-
-  .why-item {
-    display: flex;
-    gap: 1rem;
-    align-items: flex-start;
-  }
-
-  .why-icon {
-    width: 42px;
-    height: 42px;
-    background: var(--red);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.1rem;
-    flex-shrink: 0;
-    clip-path: polygon(10% 0%, 90% 0%, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0% 90%, 0% 10%);
-  }
-
-  .why-text strong {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    color: var(--white);
-    display: block;
-    margin-bottom: 0.25rem;
-  }
-  .why-text p {
-    font-size: 0.9rem;
-    color: rgba(255,255,255,0.5);
-    line-height: 1.7;
-  }
-
-  .why-visual {
-    position: relative;
-  }
-  .why-box {
-    background: var(--grey);
-    border: 1px solid rgba(212,175,55,0.15);
-    padding: 3rem;
-    text-align: center;
-    position: relative;
-  }
-  .why-box::before {
-    content: '';
-    position: absolute;
-    top: -1px; left: -1px; right: -1px;
-    height: 3px;
-    background: linear-gradient(to right, var(--red), var(--gold));
-  }
-  .why-box-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 5rem;
-    font-weight: 900;
-    color: var(--red);
-    line-height: 1;
-  }
-  .why-box-label {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.7rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.4);
-    margin-bottom: 2rem;
-  }
-  .why-divider {
-    width: 40px;
-    height: 1px;
-    background: var(--gold);
-    margin: 1rem auto;
-  }
-
-  /* ─── BRANDS ─── */
-  #brands {
-    padding: 5rem 4rem;
-    border-top: 1px solid rgba(255,255,255,0.06);
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-    text-align: center;
-    overflow: hidden;
-  }
-
-  .brands-label {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.65rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.3);
-    margin-bottom: 2.5rem;
-  }
-
-  .brands-scroll {
-    display: flex;
-    gap: 3rem;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
-  .brand-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.6rem 1.4rem;
-    border: 1px solid rgba(255,255,255,0.1);
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.5);
-    transition: border-color 0.2s, color 0.2s;
-  }
-  .brand-pill:hover { border-color: var(--gold); color: var(--gold); }
-
-  /* ─── CONTACT / ORDER ─── */
-  #contact {
-    padding: 8rem 4rem;
-    text-align: center;
-    background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(200,16,46,0.12) 0%, transparent 70%);
-    position: relative;
-  }
-
-  .contact-inner {
-    max-width: 600px;
-    margin: 0 auto;
-  }
-
-  .contact-inner .section-label { justify-content: center; }
-  .contact-inner .section-label::after { display: none; }
-
-  .contact-inner .section-title {
-    margin: 0.5rem 0 1.5rem;
-  }
-
-  .contact-desc {
-    font-size: 1.1rem;
-    font-weight: 300;
-    color: rgba(255,255,255,0.55);
-    line-height: 1.8;
-    margin-bottom: 3rem;
-  }
-
-  .whatsapp-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.8rem;
-    background: #25D366;
-    color: #fff;
-    padding: 1.2rem 2.8rem;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.9rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
-    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
-    box-shadow: 0 0 40px rgba(37,211,102,0.2);
-  }
-  .whatsapp-btn:hover {
-    background: #1ebe5d;
-    transform: translateY(-3px);
-    box-shadow: 0 8px 40px rgba(37,211,102,0.35);
-  }
-
-  .whatsapp-icon {
-    width: 22px;
-    height: 22px;
-    fill: white;
-  }
-
-  .contact-note {
-    margin-top: 1.5rem;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
-    color: rgba(255,255,255,0.25);
-    text-transform: uppercase;
-  }
-
-  /* ─── FOOTER ─── */
-  footer {
-    background: var(--off-black);
-    border-top: 1px solid rgba(212,175,55,0.1);
-    padding: 3rem 4rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .footer-brand {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.2rem;
-    color: var(--gold);
-  }
-  .footer-brand span { color: var(--red); }
-
-  .footer-copy {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.65rem;
-    letter-spacing: 0.12em;
-    color: rgba(255,255,255,0.2);
-    text-transform: uppercase;
-  }
-
-  .footer-city {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 0.9rem;
-    color: rgba(255,255,255,0.3);
-  }
-
-  /* ─── ANIMATIONS ─── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .hero-content > * {
-    animation: fadeUp 0.8s ease both;
-  }
-  .hero-content > *:nth-child(1) { animation-delay: 0.1s; }
-  .hero-content > *:nth-child(2) { animation-delay: 0.3s; }
-  .hero-content > *:nth-child(3) { animation-delay: 0.5s; }
-  .hero-content > *:nth-child(4) { animation-delay: 0.7s; }
-
-  /* ─── MODAL ─── */
-  .modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.9);
-    z-index: 1000;
-    justify-content: center;
-    align-items: center;
-    animation: fadeIn 0.3s ease;
-  }
-  .modal.active {
-    display: flex;
-  }
-  .modal-content {
-    position: relative;
-    background: var(--grey);
-    border: 1px solid rgba(212,175,55,0.2);
-    max-width: 600px;
-    width: 90%;
-    max-height: 80vh;
-    overflow-y: auto;
-    animation: slideUp 0.3s ease;
-  }
-  .modal-close {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    background: var(--red);
-    color: var(--white);
-    border: none;
-    width: 40px;
-    height: 40px;
-    font-size: 1.5rem;
-    cursor: pointer;
-    z-index: 1001;
-    transition: background 0.2s;
-  }
-  .modal-close:hover {
-    background: var(--red-dark);
-  }
-  .modal-image {
-    width: 100%;
-    height: 400px;
-    object-fit: cover;
-    display: block;
-  }
-  .modal-body {
-    padding: 2rem;
-  }
-  .modal-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--white);
-    margin-bottom: 1rem;
-  }
-  .modal-description {
-    font-size: 1.1rem;
-    font-weight: 300;
-    color: rgba(255,255,255,0.7);
-    line-height: 1.8;
-    margin-bottom: 2rem;
-  }
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-  @keyframes slideUp {
-    from { transform: translateY(50px); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
-  }
-
-  /* ─── BUILDER ─── */
-  #builder {
-    padding: 8rem 4rem;
-    background: linear-gradient(135deg, var(--grey) 0%, var(--off-black) 100%);
-  }
-
-  .builder-header {
-    text-align: center;
-    margin-bottom: 3rem;
-  }
-
-  .builder-container {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
-  .builder-items {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-
-  .builder-item {
-    background: var(--grey);
-    border: 1px solid rgba(212,175,55,0.2);
-    padding: 1.5rem;
-    border-radius: 4px;
-    transition: all 0.3s;
-    cursor: pointer;
-  }
-
-  .builder-item:hover {
-    border-color: rgba(212,175,55,0.5);
-    box-shadow: 0 5px 15px rgba(212,175,55,0.1);
-  }
-
-  .builder-item-name {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--white);
-    margin-bottom: 0.5rem;
-  }
-
-  .builder-item-price {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.85rem;
-    color: var(--gold);
-    margin-bottom: 1rem;
-  }
-
-  .builder-item-quantity {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .builder-item-quantity label {
-    font-size: 0.9rem;
-    color: rgba(255,255,255,0.7);
-  }
-
-  .builder-item-quantity input {
-    width: 60px;
-    padding: 0.5rem;
-    background: var(--black);
-    color: var(--gold);
-    border: 1px solid rgba(212,175,55,0.3);
-    font-size: 0.9rem;
-    text-align: center;
-  }
-
-  .builder-summary {
-    background: var(--off-black);
-    border: 2px solid rgba(212,175,55,0.4);
-    padding: 2rem;
-    border-radius: 4px;
-    position: sticky;
-    top: 100px;
-  }
-
-  .builder-summary-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--gold);
-    margin-bottom: 1.5rem;
-    border-bottom: 1px solid rgba(212,175,55,0.2);
-    padding-bottom: 1rem;
-  }
-
-  .builder-summary-list {
-    margin-bottom: 2rem;
-    max-height: 300px;
-    overflow-y: auto;
-  }
-
-  .builder-summary-item {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.95rem;
-    color: rgba(255,255,255,0.7);
-    margin-bottom: 0.8rem;
-    padding-bottom: 0.8rem;
-    border-bottom: 1px solid rgba(212,175,55,0.1);
-  }
-
-  .builder-summary-item span:first-child {
-    color: var(--white);
-  }
-
-  .builder-summary-item span:last-child {
-    color: var(--gold);
-    font-weight: 600;
-  }
-
-  .builder-total {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-family: 'Playfair Display', serif;
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: var(--gold);
-    margin-bottom: 2rem;
-    padding-top: 1rem;
-    border-top: 2px solid rgba(212,175,55,0.3);
-  }
-
-  .builder-actions {
-    display: flex;
-    gap: 1rem;
-    flex-direction: column;
-  }
-
-  .builder-btn {
-    padding: 1rem;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    border: none;
-    cursor: pointer;
-    transition: all 0.3s;
-    border-radius: 2px;
-  }
-
-  .builder-btn-send {
-    background: var(--red);
-    color: var(--white);
-  }
-
-  .builder-btn-send:hover:not(:disabled) {
-    background: var(--red-dark);
-    transform: translateY(-2px);
-  }
-
-  .builder-btn-reset {
-    background: transparent;
-    color: var(--gold);
-    border: 1px solid var(--gold);
-  }
-
-  .builder-btn-reset:hover {
-    background: rgba(212,175,55,0.1);
-  }
-
-  .builder-btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-
-  /* ─── RESPONSIVE ─── */
-  @media (max-width: 900px) {
-    nav { padding: 1rem 1.5rem; }
-    .nav-links { display: none; }
-    #hero { padding: 7rem 1.5rem 4rem; }
-    .hero-visual { display: none; }
-    #boxes { padding: 5rem 1.5rem; }
-    #builder { padding: 5rem 1.5rem; }
-    .builder-container { grid-template-columns: 1fr; }
-    .builder-summary { position: relative; top: 0; }
-    #custom { padding: 5rem 1.5rem; }
-    .custom-steps { grid-template-columns: 1fr; }
-    #why { padding: 5rem 1.5rem; grid-template-columns: 1fr; gap: 3rem; }
-    #brands { padding: 3rem 1.5rem; }
-    #contact { padding: 5rem 1.5rem; }
-    footer { padding: 2rem 1.5rem; flex-direction: column; gap: 1rem; text-align: center; }
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sweet Box Oran – Coffrets Chocolat Premium</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --red: #C8102E;
+      --red-dark: #8B0000;
+      --red-deep: #5c0000;
+      --gold: #D4AF37;
+      --gold-light: #F2D675;
+      --black: #0a0a0a;
+      --off-black: #111111;
+      --white: #FAFAFA;
+      --grey: #1a1a1a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* ─── NOISE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-decoration: none;
+    }
+
+    .nav-logo span {
+      color: var(--red);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+      opacity: 0.8;
+      transition: opacity 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+      color: var(--gold);
+    }
+
+    .nav-cta {
+      background: var(--red);
+      color: var(--white) !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 2px;
+      opacity: 1 !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--red-dark) !important;
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 8rem 4rem 4rem;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 70% at 70% 50%, rgba(200, 16, 46, 0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(212, 175, 55, 0.08) 0%, transparent 60%),
+        var(--black);
+    }
+
+    .hero-grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 175, 55, 0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 620px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      padding: 0.4rem 1rem;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 7vw, 6rem);
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title .line1 {
+      color: var(--white);
+      display: block;
+    }
+
+    .hero-title .line2 {
+      color: var(--red);
+      display: block;
+      font-style: italic;
+    }
+
+    .hero-title .line3 {
+      color: var(--gold);
+      display: block;
+      font-size: 0.5em;
+      letter-spacing: 0.1em;
+      font-style: normal;
+    }
+
+    .hero-desc {
+      font-size: 1.2rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.65);
+      margin-bottom: 2.5rem;
+      max-width: 480px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--red);
+      color: var(--white);
+      padding: 1rem 2.2rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.2s;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    }
+
+    .btn-primary:hover {
+      background: var(--red-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: transparent;
+      color: var(--gold);
+      padding: 1rem 2.2rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--gold);
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .btn-outline:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    .hero-visual {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 50%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .hero-logo-img {
+      width: min(480px, 90%);
+      filter: drop-shadow(0 0 80px rgba(200, 16, 46, 0.4)) drop-shadow(0 0 30px rgba(212, 175, 55, 0.2));
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-18px);
+      }
+    }
+
+    /* ─── SECTION TITLE ─── */
+    .section-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, var(--red), transparent);
+      max-width: 80px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.15;
+    }
+
+    .section-title em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    /* ─── BOXES SECTION ─── */
+    #boxes {
+      padding: 8rem 4rem;
+      position: relative;
+    }
+
+    .boxes-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .boxes-header .section-label {
+      justify-content: center;
+    }
+
+    .boxes-header .section-label::after {
+      display: none;
+    }
+
+    .boxes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .box-card {
+      background: var(--grey);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .box-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(200, 16, 46, 0.2), 0 0 0 1px rgba(212, 175, 55, 0.15);
+    }
+
+    .box-card:hover .card-cta {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--red);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+      z-index: 2;
+    }
+
+    .card-visual {
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 50%, var(--grey) 100%);
+    }
+
+    .card-body {
+      padding: 1.5rem;
+    }
+
+    .card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+
+    .card-brand {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+
+    .card-desc {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.55);
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .btn-details {
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      padding: 0.7rem 1.2rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-details:hover {
+      background: var(--gold-light);
+      transform: scale(1.05);
+    }
+
+    .card-cta {
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      padding: 0.7rem 1.2rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, opacity 0.3s, transform 0.3s;
+      opacity: 0.9;
+      transform: translateY(3px);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .card-cta:hover {
+      background: var(--red-dark);
+    }
+
+    /* ─── CUSTOM SECTION ─── */
+    #custom {
+      padding: 8rem 4rem;
+      background: linear-gradient(135deg, var(--red-deep) 0%, var(--off-black) 60%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #custom::before {
+      content: '✦';
+      position: absolute;
+      font-size: 30rem;
+      color: rgba(255, 255, 255, 0.02);
+      top: -5rem;
+      right: -5rem;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .custom-inner {
+      max-width: 700px;
+    }
+
+    .custom-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .step {
+      padding: 1.8rem;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      background: rgba(0, 0, 0, 0.3);
+      position: relative;
+    }
+
+    .step-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: rgba(212, 175, 55, 0.15);
+      line-height: 1;
+      margin-bottom: 0.8rem;
+    }
+
+    .step-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .step-text {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.7;
+    }
+
+    /* ─── WHY US ─── */
+    #why {
+      padding: 8rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .why-list {
+      list-style: none;
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .why-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .why-icon {
+      width: 42px;
+      height: 42px;
+      background: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      clip-path: polygon(10% 0%, 90% 0%, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0% 90%, 0% 10%);
+    }
+
+    .why-text strong {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--white);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .why-text p {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.7;
+    }
+
+    .why-visual {
+      position: relative;
+    }
+
+    .why-box {
+      background: var(--grey);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      padding: 3rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .why-box::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      right: -1px;
+      height: 3px;
+      background: linear-gradient(to right, var(--red), var(--gold));
+    }
+
+    .why-box-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      font-weight: 900;
+      color: var(--red);
+      line-height: 1;
+    }
+
+    .why-box-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.4);
+      margin-bottom: 2rem;
+    }
+
+    .why-divider {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      margin: 1rem auto;
+    }
+
+    /* ─── BRANDS ─── */
+    #brands {
+      padding: 5rem 4rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .brands-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.3);
+      margin-bottom: 2.5rem;
+    }
+
+    .brands-scroll {
+      display: flex;
+      gap: 3rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.4rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.5);
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .brand-pill:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* ─── CONTACT / ORDER ─── */
+    #contact {
+      padding: 8rem 4rem;
+      text-align: center;
+      background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(200, 16, 46, 0.12) 0%, transparent 70%);
+      position: relative;
+    }
+
+    .contact-inner {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .contact-inner .section-label {
+      justify-content: center;
+    }
+
+    .contact-inner .section-label::after {
+      display: none;
+    }
+
+    .contact-inner .section-title {
+      margin: 0.5rem 0 1.5rem;
+    }
+
+    .contact-desc {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.55);
+      line-height: 1.8;
+      margin-bottom: 3rem;
+    }
+
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: #25D366;
+      color: #fff;
+      padding: 1.2rem 2.8rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+      box-shadow: 0 0 40px rgba(37, 211, 102, 0.2);
+    }
+
+    .whatsapp-btn:hover {
+      background: #1ebe5d;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 40px rgba(37, 211, 102, 0.35);
+    }
+
+    .whatsapp-icon {
+      width: 22px;
+      height: 22px;
+      fill: white;
+    }
+
+    .contact-note {
+      margin-top: 1.5rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.25);
+      text-transform: uppercase;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--off-black);
+      border-top: 1px solid rgba(212, 175, 55, 0.1);
+      padding: 3rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--gold);
+    }
+
+    .footer-brand span {
+      color: var(--red);
+    }
+
+    .footer-copy {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.2);
+      text-transform: uppercase;
+    }
+
+    .footer-city {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-content>* {
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero-content>*:nth-child(1) {
+      animation-delay: 0.1s;
+    }
+
+    .hero-content>*:nth-child(2) {
+      animation-delay: 0.3s;
+    }
+
+    .hero-content>*:nth-child(3) {
+      animation-delay: 0.5s;
+    }
+
+    .hero-content>*:nth-child(4) {
+      animation-delay: 0.7s;
+    }
+
+    /* ─── MODAL ─── */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      position: relative;
+      background: var(--grey);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      max-width: 600px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      animation: slideUp 0.3s ease;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      width: 40px;
+      height: 40px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      z-index: 1001;
+      transition: background 0.2s;
+    }
+
+    .modal-close:hover {
+      background: var(--red-dark);
+    }
+
+    .modal-image {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-body {
+      padding: 2rem;
+    }
+
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .modal-description {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(50px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* ─── BUILDER ─── */
+    #builder {
+      padding: 8rem 4rem;
+      background: linear-gradient(135deg, var(--grey) 0%, var(--off-black) 100%);
+    }
+
+    .builder-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .builder-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .builder-items {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .builder-item {
+      background: var(--grey);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      padding: 1.5rem;
+      border-radius: 4px;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .builder-item:hover {
+      border-color: rgba(212, 175, 55, 0.5);
+      box-shadow: 0 5px 15px rgba(212, 175, 55, 0.1);
+    }
+
+    .builder-item-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .builder-item-price {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .builder-item-quantity {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .builder-item-quantity label {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .builder-item-quantity input {
+      width: 60px;
+      padding: 0.5rem;
+      background: var(--black);
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .builder-summary {
+      background: var(--off-black);
+      border: 2px solid rgba(212, 175, 55, 0.4);
+      padding: 2rem;
+      border-radius: 4px;
+      position: sticky;
+      top: 100px;
+    }
+
+    .builder-summary-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      padding-bottom: 1rem;
+    }
+
+    .builder-summary-list {
+      margin-bottom: 2rem;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .builder-summary-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+    .builder-summary-item span:first-child {
+      color: var(--white);
+    }
+
+    .builder-summary-item span:last-child {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .builder-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 2rem;
+      padding-top: 1rem;
+      border-top: 2px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .builder-actions {
+      display: flex;
+      gap: 1rem;
+      flex-direction: column;
+    }
+
+    .builder-btn {
+      padding: 1rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      border-radius: 2px;
+    }
+
+    .builder-btn-send {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .builder-btn-send:hover:not(:disabled) {
+      background: var(--red-dark);
+      transform: translateY(-2px);
+    }
+
+    .builder-btn-reset {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+
+    .builder-btn-reset:hover {
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .builder-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav {
+        padding: 1rem 1.5rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      #hero {
+        padding: 7rem 1.5rem 4rem;
+      }
+
+      .hero-visual {
+        display: none;
+      }
+
+      #boxes {
+        padding: 5rem 1.5rem;
+      }
+
+      #builder {
+        padding: 5rem 1.5rem;
+      }
+
+      .builder-container {
+        grid-template-columns: 1fr;
+      }
+
+      .builder-summary {
+        position: relative;
+        top: 0;
+      }
+
+      #custom {
+        padding: 5rem 1.5rem;
+      }
+
+      .custom-steps {
+        grid-template-columns: 1fr;
+      }
+
+      #why {
+        padding: 5rem 1.5rem;
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      #brands {
+        padding: 3rem 1.5rem;
+      }
+
+      #contact {
+        padding: 5rem 1.5rem;
+      }
+
+      footer {
+        padding: 2rem 1.5rem;
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<!-- ─── MODAL ─── -->
-<div id="detailsModal" class="modal">
-  <div class="modal-content">
-    <button class="modal-close" onclick="closeModal()">✕</button>
-    <img id="modalImage" class="modal-image" src="" alt="photo">
-    <div class="modal-body">
-      <h2 id="modalTitle" class="modal-title"></h2>
-      <p id="modalDescription" class="modal-description"></p>
-    </div>
-  </div>
-</div>
-
-
-<!-- ─── NAV ─── -->
-<nav>
-  <a href="#hero" class="nav-logo">Sweet<span>Box</span> Oran</a>
-  <ul class="nav-links">
-    <li><a href="#boxes">Nos Coffrets</a></li>
-    <li><a href="#custom">Sur Mesure</a></li>
-    <li><a href="#why">Pourquoi Nous</a></li>
-    <li><a href="#contact" class="nav-cta">Commander</a></li>
-  </ul>
-</nav>
-
-<!-- ─── HERO ─── -->
-<section id="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-grid-lines"></div>
-
-  <div class="hero-content">
-    <div class="hero-badge">✦ Oran, Algérie · Livraison Disponible</div>
-    <h1 class="hero-title">
-      <span class="line1">Coffrets</span>
-      <span class="line2">Chocolat</span>
-      <span class="line3">Premium · Sweet Box Oran</span>
-    </h1>
-    <p class="hero-desc">
-      Des box gourmandes composées des meilleures marques mondiales — Kinder, Lindt, Milka, Ferrero et plus encore. Parfaites pour offrir ou se faire plaisir.
-    </p>
-    <div class="hero-actions">
-      <a href="#boxes" class="btn-primary">
-        <span>Voir les coffrets</span>
-        <span>→</span>
-      </a>
-      <a href="#contact" class="btn-outline">Commander sur WhatsApp</a>
-    </div>
-  </div>
-
-  <div class="hero-visual">
-    <img 
-      class="hero-logo-img" 
-      src="/mnt/user-data/uploads/1776206572508_WhatsApp_Image_2026-04-15_at_12_37_52_AM.jpeg"
-      alt="Sweet Box Oran Logo"
-      onerror="this.style.fontSize='8rem';this.style.filter='none';this.outerHTML='<div style=\'font-size:8rem;animation:float 6s ease-in-out infinite;\'>🎁</div>'"
-    >
-  </div>
-</section>
-
-<!-- ─── BRANDS ─── -->
-<div id="brands">
-  <p class="brands-label">Marques disponibles dans nos coffrets</p>
-  <div class="brands-scroll">
-    <div class="brand-pill">🍫 Kinder</div>
-    <div class="brand-pill">🍫 Lindt</div>
-    <div class="brand-pill">🍫 Milka</div>
-    <div class="brand-pill">🍫 Ferrero</div>
-    <div class="brand-pill">🍫 Nutella</div>
-    <div class="brand-pill">🍫 Toblerone</div>
-    <div class="brand-pill">🍫 Raffaello</div>
-    <div class="brand-pill">🍫 Bounty</div>
-  </div>
-</div>
-
-<!-- ─── BOXES ─── -->
-<section id="boxes">
-  <div class="boxes-header">
-    <p class="section-label">Notre sélection</p>
-    <h2 class="section-title">Nos <em>Coffrets</em></h2>
-  </div>
-
-  <div class="boxes-grid">
-
-    <div class="box-card">
-      <div class="card-badge">Bestseller</div>
-      <div class="card-visual" style="background-image: url('1.jpeg');"></div>
-      <div class="card-body">
-        <div class="card-brand">Kinder · Ferrero</div>
-        <h3 class="card-name">La Collection Prestige</h3>
-        <p class="card-desc">L'excellence à l'état pur — pralinés d'exception et chocolats fins présentés dans un écrin rouge et or digne des plus grandes maisons.</p>
-        <div class="card-footer">
-          <button class="btn-details" onclick="openModal('1.jpeg', 'La Collection Prestige', 'L\'excellence à l\'état pur — pralinés d\'exception et chocolats fins présentés dans un écrin rouge et or digne des plus grandes maisons.')">Voir plus</button>
-          <a href="https://wa.me/213XXXXXXXXX?text=Bonjour%2C%20je%20veux%20commander%20la%20Box%20Classique%20🎁" target="_blank" class="card-cta">Commander</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="box-card">
-      <div class="card-badge">Premium</div>
-      <div class="card-visual" style="background-image: url('2.jpeg');"></div>
-      <div class="card-body">
-        <div class="card-brand">Lindt · Ferrero </div>
-        <h3 class="card-name">L'Écrin d'Or</h3>
-        <p class="card-desc">Une sélection soigneusement orchestrée des plus grands noms du chocolat — l'équilibre parfait entre raffinement et gourmandise.</p>
-        <div class="card-footer">
-          <button class="btn-details" onclick="openModal('2.jpeg', 'L\'Écrin d\'Or', 'Une sélection soigneusement orchestrée des plus grands noms du chocolat — l\'équilibre parfait entre raffinement et gourmandise.')">Voir plus</button>
-          <a href="https://wa.me/213XXXXXXXXX?text=Bonjour%2C%20je%20veux%20commander%20la%20Box%20Luxe%20🏆" target="_blank" class="card-cta">Commander</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="box-card">
-      <div class="card-visual" style="background-image: url('3.jpeg');"></div>
-      <div class="card-body">
-        <div class="card-brand">Kinder · Ferrero</div>
-        <h3 class="card-name">Déclaration Absolue</h3>
-        <p class="card-desc">Une ode au sentiment — pralinés veloutés, rochers dorés et truffes fondantes réunis pour sublimer chaque moment précieux.</p>
-        <div class="card-footer">
-          <button class="btn-details" onclick="openModal('3.jpeg', 'Déclaration Absolue', 'Une ode au sentiment — pralinés veloutés, rochers dorés et truffes fondantes réunis pour sublimer chaque moment précieux.')">Voir plus</button>
-          <a href="https://wa.me/213XXXXXXXXX?text=Bonjour%2C%20je%20veux%20commander%20la%20Box%20Kids%20💚" target="_blank" class="card-cta">Commander</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="box-card">
-      <div class="card-badge">Populaire</div>
-      <div class="card-visual" style="background-image: url('4.jpeg');"></div>
-      <div class="card-body">
-        <div class="card-brand">Ferrero · Raffaello · Kinder</div>
-        <h3 class="card-name">Box Romantique</h3>
-        <p class="card-desc">La déclaration parfaite — pralinés, rochers et truffes pour une occasion inoubliable.</p>
-        <div class="card-footer">
-          <button class="btn-details" onclick="openModal('4.jpeg', 'Box Romantique', 'La déclaration parfaite — pralinés, rochers et truffes pour une occasion inoubliable.')">Voir plus</button>
-          <a href="https://wa.me/213XXXXXXXXX?text=Bonjour%2C%20je%20veux%20commander%20la%20Box%20Romantique%20💝" target="_blank" class="card-cta">Commander</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="box-card">
-      <div class="card-visual" style="background-image: url('5.jpeg');"></div>
-      <div class="card-body">
-        <div class="card-brand">Nutella · Twix · Milka · Raffaello · Bounty</div>
-        <h3 class="card-name">Nuits de Velours</h3>
-        <p class="card-desc">Édition d'exception pensée pour partager la douceur lors des soirées les plus précieuses — un hommage délicat aux moments en famille.</p>
-        <div class="card-footer">
-          <button class="btn-details" onclick="openModal('5.jpeg', 'Nuits de Velours', 'Édition d\'exception pensée pour partager la douceur lors des soirées les plus précieuses — un hommage délicat aux moments en famille.')">Voir plus</button>
-          <a href="https://wa.me/213XXXXXXXXX?text=Bonjour%2C%20je%20veux%20commander%20la%20Box%20Ramadan%20🌙" target="_blank" class="card-cta">Commander</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="box-card" style="border: 1px solid rgba(212,175,55,0.25);">
-      <div class="card-visual" style="background-image: url('6.jpeg');"></div>
-      <div class="card-body">
-        <div class="card-brand">Kinder </div>
-        <h3 class="card-name">L'Atelier Signature</h3>
-        <p class="card-desc">Votre vision, notre savoir-faire — chaque article choisi à la pièce pour composer une création unique, à votre image et votre budget.</p>
-        <div class="card-footer">
-          <button class="btn-details" onclick="openModal('6.jpeg', 'L\'Atelier Signature', 'Votre vision, notre savoir-faire — chaque article choisi à la pièce pour composer une création unique, à votre image et votre budget.')">Voir plus</button>
-          <a href="https://wa.me/213XXXXXXXXX?text=Bonjour%2C%20je%20voudrais%20une%20box%20sur%20mesure%20✨" target="_blank" class="card-cta">Nous contacter</a>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ─── BUILDER ─── -->
-<section id="builder">
-  <div class="builder-header">
-    <p class="section-label">Créez votre box</p>
-    <h2 class="section-title">Construisez votre <em>Coffret Personnalisé</em></h2>
-    <p style="color:rgba(255,255,255,0.5); margin-top:1rem; font-size:1.05rem;">Choisissez vos articles favoris et composez votre box unique</p>
-  </div>
-
-  <div class="builder-container">
-    <div class="builder-items">
-      <div class="builder-item">
-        <div class="builder-item-name">🍫 Kinder Surprise</div>
-        <div class="builder-item-price">150 DA</div>
-        <div class="builder-item-quantity">
-          <label>Quantité :</label>
-          <input type="number" min="0" max="50" value="0" class="qty-input" data-name="Kinder Surprise" data-price="150">
-        </div>
-      </div>
-
-      <div class="builder-item">
-        <div class="builder-item-name">🍫 Lindt Lindor</div>
-        <div class="builder-item-price">200 DA</div>
-        <div class="builder-item-quantity">
-          <label>Quantité :</label>
-          <input type="number" min="0" max="50" value="0" class="qty-input" data-name="Lindt Lindor" data-price="200">
-        </div>
-      </div>
-
-      <div class="builder-item">
-        <div class="builder-item-name">🍫 Milka Pillow</div>
-        <div class="builder-item-price">180 DA</div>
-        <div class="builder-item-quantity">
-          <label>Quantité :</label>
-          <input type="number" min="0" max="50" value="0" class="qty-input" data-name="Milka Pillow" data-price="180">
-        </div>
-      </div>
-
-      <div class="builder-item">
-        <div class="builder-item-name">🍫 Ferrero Rocher</div>
-        <div class="builder-item-price">220 DA</div>
-        <div class="builder-item-quantity">
-          <label>Quantité :</label>
-          <input type="number" min="0" max="50" value="0" class="qty-input" data-name="Ferrero Rocher" data-price="220">
-        </div>
-      </div>
-
-      <div class="builder-item">
-        <div class="builder-item-name">🍫 Nutella Pot</div>
-        <div class="builder-item-price">280 DA</div>
-        <div class="builder-item-quantity">
-          <label>Quantité :</label>
-          <input type="number" min="0" max="50" value="0" class="qty-input" data-name="Nutella Pot" data-price="280">
-        </div>
-      </div>
-
-      <div class="builder-item">
-        <div class="builder-item-name">🍫 Toblerone</div>
-        <div class="builder-item-price">250 DA</div>
-        <div class="builder-item-quantity">
-          <label>Quantité :</label>
-          <input type="number" min="0" max="50" value="0" class="qty-input" data-name="Toblerone" data-price="250">
-        </div>
-      </div>
-
-      <div class="builder-item">
-        <div class="builder-item-name">🍫 Raffaello</div>
-        <div class="builder-item-price">190 DA</div>
-        <div class="builder-item-quantity">
-          <label>Quantité :</label>
-          <input type="number" min="0" max="50" value="0" class="qty-input" data-name="Raffaello" data-price="190">
-        </div>
-      </div>
-
-      <div class="builder-item">
-        <div class="builder-item-name">🍫 Bounty</div>
-        <div class="builder-item-price">160 DA</div>
-        <div class="builder-item-quantity">
-          <label>Quantité :</label>
-          <input type="number" min="0" max="50" value="0" class="qty-input" data-name="Bounty" data-price="160">
-        </div>
-      </div>
-    </div>
-
-    <div class="builder-summary">
-      <div class="builder-summary-title">Résumé de votre Box</div>
-      <div class="builder-summary-list" id="summaryList">
-        <p style="color: rgba(255,255,255,0.5); text-align: center; padding: 2rem 0;">Sélectionnez vos articles...</p>
-      </div>
-      <div class="builder-total">
-        <span>Total :</span>
-        <span id="totalPrice">0 DA</span>
-      </div>
-      <div class="builder-actions">
-        <button class="builder-btn builder-btn-send" id="sendBtn" onclick="sendToWhatsApp()">📱 Envoyer sur WhatsApp</button>
-        <button class="builder-btn builder-btn-reset" onclick="resetBuilder()">↺ Réinitialiser</button>
+  <!-- ─── MODAL ─── -->
+  <div id="detailsModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <img id="modalImage" class="modal-image" src="" alt="photo">
+      <div class="modal-body">
+        <h2 id="modalTitle" class="modal-title"></h2>
+        <p id="modalDescription" class="modal-description"></p>
       </div>
     </div>
   </div>
-</section>
 
-<!-- ─── CUSTOM ─── -->
-<section id="custom">
-  <div class="custom-inner">
-    <p class="section-label">Comment ça marche</p>
-    <h2 class="section-title">Commander en <em>3 étapes</em></h2>
-    <p style="color:rgba(255,255,255,0.5); margin-top:1rem; font-size:1.05rem; line-height:1.8;">
-      Pas de panier, pas de site de paiement compliqué. Juste une conversation WhatsApp directe avec nous.
-    </p>
-  </div>
 
-  <div class="custom-steps">
-    <div class="step">
-      <div class="step-num">01</div>
-      <div class="step-title">Choisissez votre box</div>
-      <p class="step-text">Parcourez notre catalogue et sélectionnez la box qui vous convient — ou dites-nous votre budget.</p>
-    </div>
-    <div class="step">
-      <div class="step-num">02</div>
-      <div class="step-title">Contactez-nous</div>
-      <p class="step-text">Un seul clic sur le bouton WhatsApp. Discutez directement avec nous pour personnaliser votre commande.</p>
-    </div>
-    <div class="step">
-      <div class="step-num">03</div>
-      <div class="step-title">Recevez votre box</div>
-      <p class="step-text">Livraison à Oran et alentours. Votre coffret arrive emballé avec soin, prêt à offrir.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ─── WHY US ─── -->
-<section id="why">
-  <div>
-    <p class="section-label">Notre promesse</p>
-    <h2 class="section-title">Pourquoi choisir <em>Sweet Box</em></h2>
-    <ul class="why-list">
-      <li class="why-item">
-        <div class="why-icon">🎁</div>
-        <div class="why-text">
-          <strong>Emballage Premium</strong>
-          <p>Chaque box est soigneusement emballée avec ruban doré et décoration — prête à être offerte.</p>
-        </div>
-      </li>
-      <li class="why-item">
-        <div class="why-icon">🌟</div>
-        <div class="why-text">
-          <strong>Produits Authentiques</strong>
-          <p>Uniquement des marques internationales originales — Kinder, Lindt, Milka, Ferrero et plus.</p>
-        </div>
-      </li>
-      <li class="why-item">
-        <div class="why-icon">⚡</div>
-        <div class="why-text">
-          <strong>Commande Rapide</strong>
-          <p>Via WhatsApp, votre commande est prise en charge immédiatement. Livraison le jour même possible.</p>
-        </div>
-      </li>
-      <li class="why-item">
-        <div class="why-icon">💬</div>
-        <div class="why-text">
-          <strong>Sur Mesure</strong>
-          <p>Vous composez votre box selon vos goûts, votre budget et l'occasion — rien n'est imposé.</p>
-        </div>
-      </li>
+  <!-- ─── NAV ─── -->
+  <nav>
+    <a href="#hero" class="nav-logo">Sweet<span>Box</span> Oran</a>
+    <ul class="nav-links">
+      <li><a href="#boxes">Nos Coffrets</a></li>
+      <li><a href="#custom">Sur Mesure</a></li>
+      <li><a href="#why">Pourquoi Nous</a></li>
+      <li><a href="#contact" class="nav-cta">Commander</a></li>
     </ul>
-  </div>
+  </nav>
 
-  <div class="why-visual">
-    <div class="why-box">
-      <div class="why-box-num">100%</div>
-      <div class="why-box-label">clients satisfaits</div>
-      <div class="why-divider"></div>
-      <div style="font-size:3rem; margin:1rem 0;">🏅</div>
-      <div style="font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:700; color:var(--white); margin-bottom:0.3rem;">Sweet Box Oran</div>
-      <div style="font-family:'Montserrat',sans-serif; font-size:0.65rem; letter-spacing:0.15em; color:rgba(255,255,255,0.35); text-transform:uppercase;">La Référence à Oran</div>
+  <!-- ─── HERO ─── -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid-lines"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">✦ Oran, Algérie · Livraison Disponible</div>
+      <h1 class="hero-title">
+        <span class="line1">Coffrets</span>
+        <span class="line2">Chocolat</span>
+        <span class="line3">Premium · Sweet Box Oran</span>
+      </h1>
+      <p class="hero-desc">
+        Des box gourmandes composées des meilleures marques mondiales — Kinder, Lindt, Milka, Ferrero et plus encore.
+        Parfaites pour offrir ou se faire plaisir.
+      </p>
+      <div class="hero-actions">
+        <a href="#boxes" class="btn-primary">
+          <span>Voir les coffrets</span>
+          <span>→</span>
+        </a>
+        <a href="#contact" class="btn-outline">Commander sur WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <img class="hero-logo-img"
+        src="/mnt/user-data/uploads/1776206572508_WhatsApp_Image_2026-04-15_at_12_37_52_AM.jpeg"
+        alt="Sweet Box Oran Logo"
+        onerror="this.style.fontSize='8rem';this.style.filter='none';this.outerHTML='<div style=\'font-size:8rem;animation:float 6s ease-in-out infinite;\'>🎁</div>'">
+    </div>
+  </section>
+
+  <!-- ─── BRANDS ─── -->
+  <div id="brands">
+    <p class="brands-label">Marques disponibles dans nos coffrets</p>
+    <div class="brands-scroll">
+      <div class="brand-pill">🍫 Kinder</div>
+      <div class="brand-pill">🍫 Lindt</div>
+      <div class="brand-pill">🍫 Milka</div>
+      <div class="brand-pill">🍫 Ferrero</div>
+      <div class="brand-pill">🍫 Nutella</div>
+      <div class="brand-pill">🍫 Toblerone</div>
+      <div class="brand-pill">🍫 Raffaello</div>
+      <div class="brand-pill">🍫 Bounty</div>
     </div>
   </div>
-</section>
 
-<!-- ─── CONTACT ─── -->
-<section id="contact">
-  <div class="contact-inner">
-    <p class="section-label">Commandez maintenant</p>
-    <h2 class="section-title">Prêt à vous faire <em>plaisir</em> ?</h2>
-    <p class="contact-desc">
-      Envoyez-nous un message WhatsApp et nous vous répondons en quelques minutes. Indiquez la box souhaitée, votre adresse à Oran, et c'est parti !
-    </p>
-    <a 
-      href="https://wa.me/213792062181?text=Bonjour%20Sweet%20Box%20Oran%20!%20Je%20souhaite%20commander%20une%20box%20🍫"
-      target="_blank" 
-      class="whatsapp-btn"
-    >
-      <svg class="whatsapp-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-      </svg>
-      Commander via WhatsApp
-    </a>
-    <p class="contact-note">Réponse en moins de 5 minutes · Livraison à Oran</p>
-  </div>
-</section>
+  <!-- ─── BOXES ─── -->
+  <section id="boxes">
+    <div class="boxes-header">
+      <p class="section-label">Notre sélection</p>
+      <h2 class="section-title">Nos <em>Coffrets</em></h2>
+    </div>
 
-<!-- ─── FOOTER ─── -->
-<footer>
-  <div class="footer-brand">Sweet<span>Box</span> Oran</div>
-  <div class="footer-copy">© 2026 Sweet Box Oran — Tous droits réservés</div>
-  <div class="footer-city">Oran, Algérie 🇩🇿</div>
-</footer>
+    <div class="boxes-grid">
 
-<script>
-  // Update WhatsApp number - replace XXXXXXXXX with real number
-  const WA_NUMBER = "213792062182"; // e.g. 213555123456
+      <div class="box-card">
+        <div class="card-badge">Bestseller</div>
+        <div class="card-visual" style="background-image: url('1.jpeg');"></div>
+        <div class="card-body">
+          <div class="card-brand">Kinder · Ferrero</div>
+          <h3 class="card-name">La Collection Prestige</h3>
+          <p class="card-desc">L'excellence à l'état pur — pralinés d'exception et chocolats fins présentés dans un
+            écrin rouge et or digne des plus grandes maisons.</p>
+          <div class="card-footer">
+            <button class="btn-details"
+              onclick="openModal('1.jpeg', 'La Collection Prestige', 'L\'excellence à l\'état pur — pralinés d\'exception et chocolats fins présentés dans un écrin rouge et or digne des plus grandes maisons.')">Voir
+              plus</button>
+            <a href="https://wa.me/213662581516?text=Bonjour%2C%20je%20veux%20commander%20la%20Box%20Classique%20🎁"
+              target="_blank" class="card-cta">Commander</a>
+          </div>
+        </div>
+      </div>
 
-  // Smooth reveal on scroll
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.style.opacity = '1';
-        e.target.style.transform = 'translateY(0)';
+      <div class="box-card">
+        <div class="card-badge">Premium</div>
+        <div class="card-visual" style="background-image: url('2.jpeg');"></div>
+        <div class="card-body">
+          <div class="card-brand">Lindt · Ferrero </div>
+          <h3 class="card-name">L'Écrin d'Or</h3>
+          <p class="card-desc">Une sélection soigneusement orchestrée des plus grands noms du chocolat — l'équilibre
+            parfait entre raffinement et gourmandise.</p>
+          <div class="card-footer">
+            <button class="btn-details"
+              onclick="openModal('2.jpeg', 'L\'Écrin d\'Or', 'Une sélection soigneusement orchestrée des plus grands noms du chocolat — l\'équilibre parfait entre raffinement et gourmandise.')">Voir
+              plus</button>
+            <a href="https://wa.me/213662581516?text=Bonjour%2C%20je%20veux%20commander%20la%20Box%20Luxe%20🏆"
+              target="_blank" class="card-cta">Commander</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-card">
+        <div class="card-visual" style="background-image: url('3.jpeg');"></div>
+        <div class="card-body">
+          <div class="card-brand">Kinder · Ferrero</div>
+          <h3 class="card-name">Déclaration Absolue</h3>
+          <p class="card-desc">Une ode au sentiment — pralinés veloutés, rochers dorés et truffes fondantes réunis pour
+            sublimer chaque moment précieux.</p>
+          <div class="card-footer">
+            <button class="btn-details"
+              onclick="openModal('3.jpeg', 'Déclaration Absolue', 'Une ode au sentiment — pralinés veloutés, rochers dorés et truffes fondantes réunis pour sublimer chaque moment précieux.')">Voir
+              plus</button>
+            <a href="https://wa.me/213662581516?text=Bonjour%2C%20je%20veux%20commander%20la%20Box%20Kids%20💚"
+              target="_blank" class="card-cta">Commander</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-card">
+        <div class="card-badge">Populaire</div>
+        <div class="card-visual" style="background-image: url('4.jpeg');"></div>
+        <div class="card-body">
+          <div class="card-brand">Ferrero · Raffaello · Kinder</div>
+          <h3 class="card-name">Box Romantique</h3>
+          <p class="card-desc">La déclaration parfaite — pralinés, rochers et truffes pour une occasion inoubliable.</p>
+          <div class="card-footer">
+            <button class="btn-details"
+              onclick="openModal('4.jpeg', 'Box Romantique', 'La déclaration parfaite — pralinés, rochers et truffes pour une occasion inoubliable.')">Voir
+              plus</button>
+            <a href="https://wa.me/213662581516?text=Bonjour%2C%20je%20veux%20commander%20la%20Box%20Romantique%20💝"
+              target="_blank" class="card-cta">Commander</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-card">
+        <div class="card-visual" style="background-image: url('5.jpeg');"></div>
+        <div class="card-body">
+          <div class="card-brand">Nutella · Twix · Milka · Raffaello · Bounty</div>
+          <h3 class="card-name">Nuits de Velours</h3>
+          <p class="card-desc">Édition d'exception pensée pour partager la douceur lors des soirées les plus précieuses
+            — un hommage délicat aux moments en famille.</p>
+          <div class="card-footer">
+            <button class="btn-details"
+              onclick="openModal('5.jpeg', 'Nuits de Velours', 'Édition d\'exception pensée pour partager la douceur lors des soirées les plus précieuses — un hommage délicat aux moments en famille.')">Voir
+              plus</button>
+            <a href="https://wa.me/213662581516?text=Bonjour%2C%20je%20veux%20commander%20la%20Box%20Ramadan%20🌙"
+              target="_blank" class="card-cta">Commander</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-card" style="border: 1px solid rgba(212,175,55,0.25);">
+        <div class="card-visual" style="background-image: url('6.jpeg');"></div>
+        <div class="card-body">
+          <div class="card-brand">Kinder </div>
+          <h3 class="card-name">L'Atelier Signature</h3>
+          <p class="card-desc">Votre vision, notre savoir-faire — chaque article choisi à la pièce pour composer une
+            création unique, à votre image et votre budget.</p>
+          <div class="card-footer">
+            <button class="btn-details"
+              onclick="openModal('6.jpeg', 'L\'Atelier Signature', 'Votre vision, notre savoir-faire — chaque article choisi à la pièce pour composer une création unique, à votre image et votre budget.')">Voir
+              plus</button>
+            <a href="https://wa.me/213662581516?text=Bonjour%2C%20je%20voudrais%20une%20box%20sur%20mesure%20✨"
+              target="_blank" class="card-cta">Nous contacter</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── BUILDER ─── -->
+  <section id="builder">
+    <div class="builder-header">
+      <p class="section-label">Créez votre box</p>
+      <h2 class="section-title">Construisez votre <em>Coffret Personnalisé</em></h2>
+      <p style="color:rgba(255,255,255,0.5); margin-top:1rem; font-size:1.05rem;">Choisissez vos articles favoris et
+        composez votre box unique</p>
+    </div>
+
+    <div class="builder-container">
+      <div class="builder-items">
+        <div class="builder-item">
+          <div class="builder-item-name">🍫 Kinder Surprise</div>
+          <div class="builder-item-price">150 DA</div>
+          <div class="builder-item-quantity">
+            <label>Quantité :</label>
+            <input type="number" min="0" max="50" value="0" class="qty-input" data-name="Kinder Surprise"
+              data-price="150">
+          </div>
+        </div>
+
+        <div class="builder-item">
+          <div class="builder-item-name">🍫 Lindt Lindor</div>
+          <div class="builder-item-price">200 DA</div>
+          <div class="builder-item-quantity">
+            <label>Quantité :</label>
+            <input type="number" min="0" max="50" value="0" class="qty-input" data-name="Lindt Lindor" data-price="200">
+          </div>
+        </div>
+
+        <div class="builder-item">
+          <div class="builder-item-name">🍫 Milka Pillow</div>
+          <div class="builder-item-price">180 DA</div>
+          <div class="builder-item-quantity">
+            <label>Quantité :</label>
+            <input type="number" min="0" max="50" value="0" class="qty-input" data-name="Milka Pillow" data-price="180">
+          </div>
+        </div>
+
+        <div class="builder-item">
+          <div class="builder-item-name">🍫 Ferrero Rocher</div>
+          <div class="builder-item-price">220 DA</div>
+          <div class="builder-item-quantity">
+            <label>Quantité :</label>
+            <input type="number" min="0" max="50" value="0" class="qty-input" data-name="Ferrero Rocher"
+              data-price="220">
+          </div>
+        </div>
+
+        <div class="builder-item">
+          <div class="builder-item-name">🍫 Nutella Pot</div>
+          <div class="builder-item-price">280 DA</div>
+          <div class="builder-item-quantity">
+            <label>Quantité :</label>
+            <input type="number" min="0" max="50" value="0" class="qty-input" data-name="Nutella Pot" data-price="280">
+          </div>
+        </div>
+
+        <div class="builder-item">
+          <div class="builder-item-name">🍫 Toblerone</div>
+          <div class="builder-item-price">250 DA</div>
+          <div class="builder-item-quantity">
+            <label>Quantité :</label>
+            <input type="number" min="0" max="50" value="0" class="qty-input" data-name="Toblerone" data-price="250">
+          </div>
+        </div>
+
+        <div class="builder-item">
+          <div class="builder-item-name">🍫 Raffaello</div>
+          <div class="builder-item-price">190 DA</div>
+          <div class="builder-item-quantity">
+            <label>Quantité :</label>
+            <input type="number" min="0" max="50" value="0" class="qty-input" data-name="Raffaello" data-price="190">
+          </div>
+        </div>
+
+        <div class="builder-item">
+          <div class="builder-item-name">🍫 Bounty</div>
+          <div class="builder-item-price">160 DA</div>
+          <div class="builder-item-quantity">
+            <label>Quantité :</label>
+            <input type="number" min="0" max="50" value="0" class="qty-input" data-name="Bounty" data-price="160">
+          </div>
+        </div>
+      </div>
+
+      <div class="builder-summary">
+        <div class="builder-summary-title">Résumé de votre Box</div>
+        <div class="builder-summary-list" id="summaryList">
+          <p style="color: rgba(255,255,255,0.5); text-align: center; padding: 2rem 0;">Sélectionnez vos articles...</p>
+        </div>
+        <div class="builder-total">
+          <span>Total :</span>
+          <span id="totalPrice">0 DA</span>
+        </div>
+        <div class="builder-actions">
+          <button class="builder-btn builder-btn-send" id="sendBtn" onclick="sendToWhatsApp()">📱 Envoyer sur
+            WhatsApp</button>
+          <button class="builder-btn builder-btn-reset" onclick="resetBuilder()">↺ Réinitialiser</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CUSTOM ─── -->
+  <section id="custom">
+    <div class="custom-inner">
+      <p class="section-label">Comment ça marche</p>
+      <h2 class="section-title">Commander en <em>3 étapes</em></h2>
+      <p style="color:rgba(255,255,255,0.5); margin-top:1rem; font-size:1.05rem; line-height:1.8;">
+        Pas de panier, pas de site de paiement compliqué. Juste une conversation WhatsApp directe avec nous.
+      </p>
+    </div>
+
+    <div class="custom-steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-title">Choisissez votre box</div>
+        <p class="step-text">Parcourez notre catalogue et sélectionnez la box qui vous convient — ou dites-nous votre
+          budget.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-title">Contactez-nous</div>
+        <p class="step-text">Un seul clic sur le bouton WhatsApp. Discutez directement avec nous pour personnaliser
+          votre commande.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-title">Recevez votre box</div>
+        <p class="step-text">Livraison à Oran et alentours. Votre coffret arrive emballé avec soin, prêt à offrir.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── WHY US ─── -->
+  <section id="why">
+    <div>
+      <p class="section-label">Notre promesse</p>
+      <h2 class="section-title">Pourquoi choisir <em>Sweet Box</em></h2>
+      <ul class="why-list">
+        <li class="why-item">
+          <div class="why-icon">🎁</div>
+          <div class="why-text">
+            <strong>Emballage Premium</strong>
+            <p>Chaque box est soigneusement emballée avec ruban doré et décoration — prête à être offerte.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <div class="why-icon">🌟</div>
+          <div class="why-text">
+            <strong>Produits Authentiques</strong>
+            <p>Uniquement des marques internationales originales — Kinder, Lindt, Milka, Ferrero et plus.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <div class="why-icon">⚡</div>
+          <div class="why-text">
+            <strong>Commande Rapide</strong>
+            <p>Via WhatsApp, votre commande est prise en charge immédiatement. Livraison le jour même possible.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <div class="why-icon">💬</div>
+          <div class="why-text">
+            <strong>Sur Mesure</strong>
+            <p>Vous composez votre box selon vos goûts, votre budget et l'occasion — rien n'est imposé.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="why-visual">
+      <div class="why-box">
+        <div class="why-box-num">100%</div>
+        <div class="why-box-label">clients satisfaits</div>
+        <div class="why-divider"></div>
+        <div style="font-size:3rem; margin:1rem 0;">🏅</div>
+        <div
+          style="font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:700; color:var(--white); margin-bottom:0.3rem;">
+          Sweet Box Oran</div>
+        <div
+          style="font-family:'Montserrat',sans-serif; font-size:0.65rem; letter-spacing:0.15em; color:rgba(255,255,255,0.35); text-transform:uppercase;">
+          La Référence à Oran</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT ─── -->
+  <section id="contact">
+    <div class="contact-inner">
+      <p class="section-label">Commandez maintenant</p>
+      <h2 class="section-title">Prêt à vous faire <em>plaisir</em> ?</h2>
+      <p class="contact-desc">
+        Envoyez-nous un message WhatsApp et nous vous répondons en quelques minutes. Indiquez la box souhaitée, votre
+        adresse à Oran, et c'est parti !
+      </p>
+      <a href="https://wa.me/213792062181?text=Bonjour%20Sweet%20Box%20Oran%20!%20Je%20souhaite%20commander%20une%20box%20🍫"
+        target="_blank" class="whatsapp-btn">
+        <svg class="whatsapp-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg>
+        Commander via WhatsApp
+      </a>
+      <p class="contact-note">Réponse en moins de 5 minutes · Livraison à Oran</p>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="footer-brand">Sweet<span>Box</span> Oran</div>
+    <div class="footer-copy">© 2026 Sweet Box Oran — Tous droits réservés</div>
+    <div class="footer-city">Oran, Algérie 🇩🇿</div>
+  </footer>
+
+  <script>
+    // Update WhatsApp number - replace XXXXXXXXX with real number
+    const WA_NUMBER = "213662581516";
+
+    // Smooth reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.box-card, .step, .why-item').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(30px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+
+    // Modal functions
+    function openModal(image, title, description) {
+      document.getElementById('modalImage').src = image;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalDescription').textContent = description;
+      document.getElementById('detailsModal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('detailsModal').classList.remove('active');
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('detailsModal').addEventListener('click', function (e) {
+      if (e.target === this) {
+        closeModal();
       }
     });
-  }, { threshold: 0.1 });
 
-  document.querySelectorAll('.box-card, .step, .why-item').forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(30px)';
-    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-    observer.observe(el);
-  });
-
-  // Modal functions
-  function openModal(image, title, description) {
-    document.getElementById('modalImage').src = image;
-    document.getElementById('modalTitle').textContent = title;
-    document.getElementById('modalDescription').textContent = description;
-    document.getElementById('detailsModal').classList.add('active');
-  }
-
-  function closeModal() {
-    document.getElementById('detailsModal').classList.remove('active');
-  }
-
-  // Close modal when clicking outside
-  document.getElementById('detailsModal').addEventListener('click', function(e) {
-    if (e.target === this) {
-      closeModal();
-    }
-  });
-
-  // Close modal with Escape key
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') {
-      closeModal();
-    }
-  });
-
-  // Builder functions
-  function updateSummary() {
-    const inputs = document.querySelectorAll('.qty-input');
-    const summaryList = document.getElementById('summaryList');
-    const totalPrice = document.getElementById('totalPrice');
-    let items = [];
-    let total = 0;
-
-    inputs.forEach(input => {
-      const qty = parseInt(input.value) || 0;
-      if (qty > 0) {
-        const name = input.dataset.name;
-        const price = parseInt(input.dataset.price);
-        const itemTotal = qty * price;
-        items.push({ name, qty, price, itemTotal });
-        total += itemTotal;
+    // Close modal with Escape key
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeModal();
       }
     });
 
-    if (items.length === 0) {
-      summaryList.innerHTML = '<p style="color: rgba(255,255,255,0.5); text-align: center; padding: 2rem 0;">Sélectionnez vos articles...</p>';
-      totalPrice.textContent = '0 DA';
-      document.getElementById('sendBtn').disabled = true;
-    } else {
-      summaryList.innerHTML = items.map(item => 
-        `<div class="builder-summary-item"><span>${item.name} x${item.qty}</span><span>${item.itemTotal} DA</span></div>`
-      ).join('');
-      totalPrice.textContent = total + ' DA';
-      document.getElementById('sendBtn').disabled = false;
-    }
-  }
+    // Builder functions
+    function updateSummary() {
+      const inputs = document.querySelectorAll('.qty-input');
+      const summaryList = document.getElementById('summaryList');
+      const totalPrice = document.getElementById('totalPrice');
+      let items = [];
+      let total = 0;
 
-  function sendToWhatsApp() {
-    const inputs = document.querySelectorAll('.qty-input');
-    let message = '🎁 *Ma Box Personnalisée* 🎁\n\n';
-    let total = 0;
+      inputs.forEach(input => {
+        const qty = parseInt(input.value) || 0;
+        if (qty > 0) {
+          const name = input.dataset.name;
+          const price = parseInt(input.dataset.price);
+          const itemTotal = qty * price;
+          items.push({ name, qty, price, itemTotal });
+          total += itemTotal;
+        }
+      });
 
-    inputs.forEach(input => {
-      const qty = parseInt(input.value) || 0;
-      if (qty > 0) {
-        const name = input.dataset.name;
-        const price = parseInt(input.dataset.price);
-        const itemTotal = qty * price;
-        message += `• ${name} x${qty} = ${itemTotal} DA\n`;
-        total += itemTotal;
+      if (items.length === 0) {
+        summaryList.innerHTML = '<p style="color: rgba(255,255,255,0.5); text-align: center; padding: 2rem 0;">Sélectionnez vos articles...</p>';
+        totalPrice.textContent = '0 DA';
+        document.getElementById('sendBtn').disabled = true;
+      } else {
+        summaryList.innerHTML = items.map(item =>
+          `<div class="builder-summary-item"><span>${item.name} x${item.qty}</span><span>${item.itemTotal} DA</span></div>`
+        ).join('');
+        totalPrice.textContent = total + ' DA';
+        document.getElementById('sendBtn').disabled = false;
       }
+    }
+
+    function sendToWhatsApp() {
+      const inputs = document.querySelectorAll('.qty-input');
+      let message = '🎁 *Ma Box Personnalisée* 🎁\n\n';
+      let total = 0;
+
+      inputs.forEach(input => {
+        const qty = parseInt(input.value) || 0;
+        if (qty > 0) {
+          const name = input.dataset.name;
+          const price = parseInt(input.dataset.price);
+          const itemTotal = qty * price;
+          message += `• ${name} x${qty} = ${itemTotal} DA\n`;
+          total += itemTotal;
+        }
+      });
+
+      if (total === 0) {
+        alert('Veuillez sélectionner au moins un article');
+        return;
+      }
+
+      message += `\n*Total : ${total} DA*\n\n`;
+      message += `Merci de confirmer cette commande !`;
+
+      const encodedMessage = encodeURIComponent(message);
+      const whatsappUrl = `https://wa.me/${WA_NUMBER}?text=${encodedMessage}`;
+      window.open(whatsappUrl, '_blank');
+    }
+
+    function resetBuilder() {
+      document.querySelectorAll('.qty-input').forEach(input => input.value = '0');
+      updateSummary();
+    }
+
+    // Add event listeners to all quantity inputs
+    document.querySelectorAll('.qty-input').forEach(input => {
+      input.addEventListener('change', updateSummary);
+      input.addEventListener('input', updateSummary);
     });
 
-    if (total === 0) {
-      alert('Veuillez sélectionner au moins un article');
-      return;
-    }
-
-    message += `\n*Total : ${total} DA*\n\n`;
-    message += `Merci de confirmer cette commande !`;
-
-    const encodedMessage = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/${WA_NUMBER}?text=${encodedMessage}`;
-    window.open(whatsappUrl, '_blank');
-  }
-
-  function resetBuilder() {
-    document.querySelectorAll('.qty-input').forEach(input => input.value = '0');
+    // Initial summary update
     updateSummary();
-  }
-
-  // Add event listeners to all quantity inputs
-  document.querySelectorAll('.qty-input').forEach(input => {
-    input.addEventListener('change', updateSummary);
-    input.addEventListener('input', updateSummary);
-  });
-
-  // Initial summary update
-  updateSummary();
-</script>
+  </script>
 </body>
+
 </html>
