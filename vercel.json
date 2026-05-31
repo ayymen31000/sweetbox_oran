@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/sweetbox_oran.html"
+    }
+  ]
+}
